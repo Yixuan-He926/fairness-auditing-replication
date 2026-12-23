@@ -1,0 +1,114 @@
+{
+  "script_sha256": "2d829fcba444fc44c61be67a53b6d29d72cb45b7107b514eaf142cf6e84a255a",
+  "fairaudit_commit": "3791fadc8ddf8b0027fed1ae6b35bf99b3352256",
+  "fairaudit_local_py_sha256": {
+    "__init__.py": "84b27e9d7ea6e0ea00479047c75c6df5704ed7fd21170d39d9dce6f00cecb775",
+    "auditor.py": "a05e2c37979ecc95a1ede0f4b18fe3aee553003f1e1ffac7d307f7605b5f3a24",
+    "bootstrap.py": "dd54f95a7d8d44556d0aa1456a1ef77a9170df9284b121a4f35c2adb0ddaeeb4",
+    "flag.py": "55e537bae71c8b98b131a2b54e1a5b0b7e0fdaad43d36a908152b97105accd6c",
+    "groups.py": "d88791685d7a4caabdab9bc8d29abf78822f9133437ae377162cee7ff72fe2c9",
+    "metrics.py": "d2782b5d816bdfb984759f09bfb115b4d29c867e5fa4d2594c103ed4c293e9d6",
+    "shifts.py": "dba6e469c034c19eac89be10753513b7aff5c2568ad25c695bb653524686438d"
+  },
+  "requirements_file": "requirements-compas.txt",
+  "design_status": "new real-data validation; not an exact reproduction of the paper's COMPAS audit",
+  "data_source_url": "https://raw.githubusercontent.com/jjcherian/fairaudit/main/data/compas-scores-two-years.csv",
+  "local_data_file": "data/compas-scores-two-years.csv",
+  "data_sha256": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d",
+  "raw_shape": [
+    7214,
+    53
+  ],
+  "filtered_n": 6172,
+  "two_race_n": 5278,
+  "train_n": 1000,
+  "finite_population_n": 4278,
+  "finite_population_y0_n": 2265,
+  "races": [
+    "African-American",
+    "Caucasian"
+  ],
+  "ages": [
+    "Less than 25",
+    "25 - 45",
+    "Greater than 45"
+  ],
+  "sexes": [
+    "Female",
+    "Male"
+  ],
+  "n_groups": 12,
+  "groups_are_mutually_exclusive_and_exhaustive": true,
+  "train_features": [
+    "decile_score"
+  ],
+  "model": "StandardScaler + LogisticRegression(default L2; alpha=1.0 in sklearn>=1.10, equivalent to legacy C=1.0; solver=lbfgs, max_iter=2000)",
+  "model_parameters": {
+    "C": "deprecated",
+    "alpha": "1.0",
+    "class_weight": "None",
+    "dual": "deprecated",
+    "fit_intercept": "True",
+    "intercept_scaling": "deprecated",
+    "l1_ratio": "0.0",
+    "max_iter": "2000",
+    "random_state": "20261221",
+    "solver": "lbfgs",
+    "tol": "0.0001",
+    "verbose": "0",
+    "warm_start": "False"
+  },
+  "split_seed": 20261221,
+  "split_stratify": "two_year_recid",
+  "p_ge_0.5_equals_decile_score_ge_5": true,
+  "metrics": {
+    "brier": {
+      "population": "all finite-population rows",
+      "epsilon": 0.0
+    },
+    "fpr": {
+      "population": "finite-population rows with two_year_recid=0",
+      "epsilon": 0.05
+    }
+  },
+  "sample_sizes": [
+    800,
+    1600
+  ],
+  "trials": 200,
+  "bootstrap_B": 500,
+  "alpha": 0.1,
+  "sampling": "with replacement from the fixed finite population; known and estimated use identical indices and bootstrap seed",
+  "seed_formula": "21000000 + metric_index*1000000 + n_index*10000 + trial; metric order=[brier,fpr], n order=[800,1600]",
+  "studentization": {
+    "student": "mad",
+    "student_threshold": 1e-08,
+    "prob_threshold": "25/n"
+  },
+  "false_flag_definition": "population delta <= epsilon; no-flag FDP=0",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "fairaudit": "0.0.1"
+  },
+  "outputs": {
+    "results": "results\\compas_real_results.csv",
+    "trials": "results\\compas_real_trials.csv",
+    "ground_truth": "results\\compas_ground_truth.csv",
+    "split": "results\\compas_split_assignments.csv",
+    "predictions": "results\\compas_holdout_predictions.csv",
+    "metadata": "results\\compas_reproducibility.json"
+  },
+  "output_sha256": {
+    "results": "58db12bf4f05f3ade4550c318a62aacf84b059efa17d0c84720fa3c30a359028",
+    "trials": "8137eb8a3301a82764e4d2f43c9f3d7364cc0d623a92d0f09731515e3a49579c",
+    "ground_truth": "bc9e74688ff56df392bd1117d6735c94f09262c9ca1cec32d3dd3a3d04e06a4c",
+    "split": "9876a5385a195bc8c2f1ceb26d2568561df82efa8537409e422081d0f9bb2035",
+    "predictions": "7eed170664844d6ea9b0ec88b2829e59a653319294979a08150debd09cc1672f"
+  }
+}
