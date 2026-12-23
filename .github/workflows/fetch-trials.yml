@@ -1,0 +1,25 @@
+name: Fetch theta paired trials
+
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-trials.yml"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify CSV
+        run: |
+          curl -L --fail --retry 3 -o results/theta_paired_trials.csv "https://aka.doubaocdn.com/s/8RTiGUqVNz"
+          echo "$(sha256sum results/theta_paired_trials.csv | cut -d' ' -f1)"
+          test "$(sha256sum results/theta_paired_trials.csv | cut -d' ' -f1)" = "03a70581fdf772bd04161a9977a08bfa70fcb0138231200cb4712c2fbb52fb2a"
+      - name: Commit CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/theta_paired_trials.csv
+          git commit -m "Add theta paired trial-level results"
+          git push
