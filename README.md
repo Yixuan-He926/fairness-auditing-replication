@@ -72,7 +72,7 @@ python extension_experiment.py --paired   # 配对 θ_P 对照（known vs estima
 - `results/compas_split_assignments.csv`：1,000 训练 / 4,278 有限总体的划分（仅 `id` 与 `split`）
 - `results/compas_holdout_predictions.csv`：有限总体预测与分组字段（不含姓名）
 - `results/compas_reproducibility.json`：数据/脚本/fairaudit 源码/输出哈希、模型参数与软件版本
-- `results/fdr_results.csv`、`results/boundary_stress_results.csv`、`results/theta_paired_results.csv`：合成数据拓展实验结果 → 报告表 2–4 与图 1–2（逐 trial 文件在重跑 `extension_experiment.py --paired` 时生成）
+- `results/fdr_results.csv`、`results/boundary_stress_results.csv`、`results/theta_paired_results.csv`：合成数据拓展实验结果 → 报告表 2–4 与图 1–2；逐 trial 文件为 `results/theta_paired_trials.csv`（800 行，重跑 `extension_experiment.py --paired` 时也会重新生成）
 
 ## 6. 结论边界
 
