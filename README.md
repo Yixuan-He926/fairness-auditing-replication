@@ -58,7 +58,7 @@ python verify_compas_validation.py
 python compas_validation.py --quick
 ```
 
-> 重跑会覆盖 `results/` 下的结果与 `compas_reproducibility.json`（`runtime_sec` 与文件哈希变化属预期）；重跑后 `verify_compas_validation.py` 会按新生成的元数据校验。随包副本中 `results/compas_real_results.csv` 为 GitHub 的 LF 换行存储，`compas_reproducibility.json` 的 `output_sha256.results` 已按仓库字节更新（本地原始运行文件为 CRLF，内容逐行一致）。
+> 重跑会覆盖 `results/` 下的结果与 `compas_reproducibility.json`（`runtime_sec` 与文件哈希变化属预期）；重跑后 `verify_compas_validation.py` 会按新生成的元数据校验。
 
 ## 5. 结论边界
 
