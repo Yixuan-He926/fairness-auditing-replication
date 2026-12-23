@@ -1,0 +1,6 @@
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+statsmodels==0.15.0
+fairaudit @ git+https://github.com/jjcherian/fairaudit.git@3791fadc8ddf8b0027fed1ae6b35bf99b3352256
