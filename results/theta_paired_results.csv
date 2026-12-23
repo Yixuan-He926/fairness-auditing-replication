@@ -1,0 +1,9 @@
+group_structure,metric,mode,theta_known,n,n_groups,n_alternatives,trials,B,pooled_fdr,mean_fdp,mean_flags,mean_false_flags,mean_power,delta_power,delta_se,delta_ci_low,delta_ci_high,runtime_sec
+high_overlap,binary,known,True,800,47,9,200,300,0.0,0.0,3.04,0.0,0.33777777777777784,0.038889,0.008326,0.022569,0.055209,24.9
+high_overlap,binary,estimated,False,800,47,9,200,300,0.0,0.0,3.39,0.0,0.3766666666666667,0.038889,0.008326,0.022569,0.055209,26.3
+high_overlap,binary,known,True,1600,47,9,200,300,0.0,0.0,3.655,0.0,0.4061111111111111,0.076111,0.009633,0.05723,0.094992,61.0
+high_overlap,binary,estimated,False,1600,47,9,200,300,0.0,0.0,4.34,0.0,0.4822222222222222,0.076111,0.009633,0.05723,0.094992,61.5
+high_overlap,brier,known,True,800,47,9,200,300,0.0,0.0,2.505,0.0,0.2783333333333334,0.024444,0.005351,0.013956,0.034933,32.4
+high_overlap,brier,estimated,False,800,47,9,200,300,0.0,0.0,2.725,0.0,0.3027777777777778,0.024444,0.005351,0.013956,0.034933,34.3
+high_overlap,brier,known,True,1600,47,9,200,300,0.0,0.0,3.24,0.0,0.36,0.03,0.00544,0.019337,0.040663,54.2
+high_overlap,brier,estimated,False,1600,47,9,200,300,0.0,0.0,3.51,0.0,0.39,0.03,0.00544,0.019337,0.040663,55.3

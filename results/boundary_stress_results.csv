@@ -1,0 +1,7 @@
+scenario,group_structure,metric,theta_known,theta_true,p_disadvantaged,n,n_groups,n_alternatives,n_near_boundary_nulls,max_null_delta,trials,mean_fdp,pooled_fdr,mean_fdp_gt_alpha,pooled_fdr_gt_alpha,mean_flags,mean_false_flags,mean_power,runtime_sec
+near_boundary_stress,high_overlap,binary,True,0.10486666666666666,0.7,800,47,6,3,0.04897176785415622,100,0.0,0.0,False,False,1.08,0.0,0.18,6.3
+near_boundary_stress,high_overlap,binary,True,0.10486666666666666,0.7,1600,47,6,3,0.04897176785415622,100,0.0,0.0,False,False,2.35,0.0,0.39166666666666666,11.3
+near_boundary_stress,high_overlap,binary,True,0.10486666666666666,0.7,3200,47,6,3,0.04897176785415622,100,0.0016666666666666666,0.0033112582781456954,False,False,3.02,0.01,0.5016666666666667,31.5
+near_boundary_stress,high_overlap,brier,True,0.10377688724784581,0.7,800,47,3,6,0.045798099818848886,100,0.0,0.0,False,False,0.78,0.0,0.26,6.4
+near_boundary_stress,high_overlap,brier,True,0.10377688724784581,0.7,1600,47,3,6,0.045798099818848886,100,0.005,0.01020408163265306,False,False,1.96,0.02,0.6466666666666666,11.4
+near_boundary_stress,high_overlap,brier,True,0.10377688724784581,0.7,3200,47,3,6,0.045798099818848886,100,0.0025,0.003436426116838488,False,False,2.91,0.01,0.9666666666666667,32.6

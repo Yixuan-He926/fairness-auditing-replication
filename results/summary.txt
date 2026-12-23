@@ -1,0 +1,22 @@
+拓展实验摘要
+============================================================
+
+检验目标：Proposition 8 的条件被违反时，bootstrap p 值 + BH 的 FDR 表现。
+所有结果中 theta_P 均使用总体真实值（先验已知），避免额外违反定理前提。
+名义 FDR = 0.1，epsilon = 0.05。
+
+【主实验】2x2：binary/Brier × disjoint/high_overlap
+[binary / disjoint    ] pooled FDR 0.000-0.000，mean FDP 0.000-0.000，power@max_n=0.480；是否全部满足名义水平: 是
+[brier  / disjoint    ] pooled FDR 0.000-0.000，mean FDP 0.000-0.000，power@max_n=0.220；是否全部满足名义水平: 是
+[binary / high_overlap] pooled FDR 0.000-0.000，mean FDP 0.000-0.000，power@max_n=0.406；是否全部满足名义水平: 是
+[brier  / high_overlap] pooled FDR 0.000-0.000，mean FDP 0.000-0.000，power@max_n=0.360；是否全部满足名义水平: 是
+
+【近边界压力测试】high_overlap，弱势群体正确率 0.70，部分零假设 delta 接近 0.05
+[binary] pooled FDR 0.000-0.003，mean FDP 0.000-0.002；是否全部满足名义水平: 是
+[brier ] pooled FDR 0.000-0.010，mean FDP 0.000-0.005；是否全部满足名义水平: 是
+
+生成图表：
+fig1_fdr_vs_n.png
+fig2_fdr_vs_overlap.png
+fig3_power_vs_n.png
+fig4_boundary_stress.png
