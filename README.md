@@ -12,6 +12,7 @@
 |---|---|
 | `extension_experiment.py` | 合成数据拓展实验：2×2 处理组合（binary/Brier × disjoint/high_overlap）、近边界压力测试（n=800/1600/3200）、配对 θ_P 对照（`--paired`）。输出 `results/fdr_results.csv`、`results/boundary_stress_results.csv`、`results/theta_paired_results.csv` 与逐 trial 文件 |
 | `compas_validation.py` | COMPAS 真实数据上的有限总体验证（报告 5.4 节、表 5）：按 `two_year_recid` 分层抽 1,000 人训练 logistic 概率校准模型，其余 4,278 人作为有限总体；paired known/estimated 两版 FDR 审计。输出 `results/compas_*` |
+| `model_diagnostics.py` | 复算报告 5.4 节模型诊断：训练集/有限总体 AUC、Brier，有限总体 10 等宽分箱 ECE；并与 `results/compas_reproducibility.json` 的 `model_diagnostics` 字段核对 |
 | `verify_compas_validation.py` | 独立核验脚本：不调用主实验函数，重新检查原始筛选、训练/评估划分、12 个群体真值、800 个 paired trials、8 行汇总、配对 95% 置信区间及输出文件 SHA256；成功输出 `PASS` |
 | `requirements-compas.txt` | 正式运行环境（Python 3.13.14，依赖版本见文件；`fairaudit` 固定到上述 commit） |
 | `requirements.txt` | 在 `requirements-compas.txt` 基础上加 `matplotlib`（仅 `extension_experiment.py` 画图需要） |
@@ -53,6 +54,7 @@ python verify_compas_validation.py
 ```bash
 python compas_validation.py
 python verify_compas_validation.py
+python model_diagnostics.py
 ```
 
 重跑合成数据拓展实验（正式全量；`--quick` 仅冒烟测试，数值不可引用）：
@@ -71,8 +73,9 @@ python extension_experiment.py --paired   # 配对 θ_P 对照（known vs estima
 - `results/compas_ground_truth.csv`：两个指标各自 12 个群体的真值（24 行）
 - `results/compas_split_assignments.csv`：1,000 训练 / 4,278 有限总体的划分（仅 `id` 与 `split`）
 - `results/compas_holdout_predictions.csv`：有限总体预测与分组字段（不含姓名）
-- `results/compas_reproducibility.json`：数据/脚本/fairaudit 源码/输出哈希、模型参数与软件版本
-- `results/fdr_results.csv`、`results/boundary_stress_results.csv`、`results/theta_paired_results.csv`：合成数据拓展实验结果 → 报告表 2–4 与图 1–2；逐 trial 文件为 `results/theta_paired_trials.csv`（800 行，重跑 `extension_experiment.py --paired` 时也会重新生成）
+- `results/compas_reproducibility.json`：数据/脚本/fairaudit 源码/输出哈希、模型参数、模型诊断（`model_diagnostics`：AUC/Brier/ECE）与软件版本
+- `results/fdr_results.csv`、`results/boundary_stress_results.csv`、`results/theta_paired_results.csv`（及 `theta_paired_trials.csv`）：合成数据拓展实验结果 → 报告表 2–4 与图 1–2
+- 图片输出：运行 `extension_experiment.py` 会生成 `results/fig1_fdr_vs_n.png`、`fig2_fdr_vs_overlap.png`、`fig3_power_vs_n.png`、`fig4_boundary_stress.png`；报告图 1（power vs n）对应 `fig3_power_vs_n.png`，报告图 2（近边界压力测试双面板）对应 `fig4_boundary_stress.png`。PNG 不随仓库提交，运行脚本后生成。
 
 ## 6. 结论边界
 

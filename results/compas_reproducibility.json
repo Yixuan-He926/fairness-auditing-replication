@@ -58,6 +58,20 @@
     "verbose": "0",
     "warm_start": "False"
   },
+  "model_diagnostics": {
+    "train": {
+      "auc": 0.702940586109996,
+      "brier": 0.21742564853509408,
+      "n": 1000
+    },
+    "holdout": {
+      "auc": 0.7132541350975832,
+      "brier": 0.21499530768424638,
+      "n": 4278,
+      "ece_10_equal_width": 0.016912101394118865,
+      "ece_n_bins_nonempty": 7
+    }
+  },
   "split_seed": 20261221,
   "split_stratify": "two_year_recid",
   "p_ge_0.5_equals_decile_score_ge_5": true,

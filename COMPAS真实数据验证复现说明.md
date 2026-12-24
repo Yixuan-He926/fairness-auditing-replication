@@ -21,6 +21,7 @@
 - 按 `two_year_recid` 分层，以 seed=20261221 固定抽取 1,000 人训练；其余 4,278 人完全不参与拟合，作为有限总体。
 - 模型只使用 `decile_score`：标准化后拟合 logistic 概率校准模型。它不是对 COMPAS 内部算法的重建。
 - 在有限总体上，`prediction_probability >= 0.5` 与原文的 `decile_score >= 5` 完全等价。
+- 模型诊断（报告 5.4 节）：训练集 AUC 0.703、Brier 0.217；有限总体 AUC 0.713、Brier 0.215；有限总体 10 等宽分箱 ECE 0.017（7 个非空箱）。`model_diagnostics.py` 可复算，`compas_reproducibility.json` 的 `model_diagnostics` 字段保存完整精度。
 - Brier：在 4,278 人上计算，epsilon=0，theta_P=0.214995，8 个真实备择。若机械使用 epsilon=0.05，则没有真实备择，故不与 FPR 共用阈值。
 - FPR：在有限总体中 `Y=0` 的 2,265 人上计算，损失为 `1{p>=0.5}`，epsilon=0.05，theta_P=0.333775，5 个真实备择。
 - 两个指标的总体、epsilon 和真实备择不同，power 不应直接作因果解释。
@@ -33,6 +34,7 @@
 python -m pip install -r requirements-compas.txt
 python compas_validation.py
 python verify_compas_validation.py
+python model_diagnostics.py
 ```
 
 快速检查（不作为报告结果）：
@@ -41,7 +43,7 @@ python verify_compas_validation.py
 python compas_validation.py --quick
 ```
 
-`--quick` 输出带 `_quick` 后缀（5 trials、B=100），只用于检查代码能否跑通，数值与正式结果不同，不能引用。本次交付的正式结果目录只保留正式文件；先前的冒烟测试输出已移入 `results/smoke_test_quick/`，仅作留档。
+`--quick` 输出带 `_quick` 后缀（5 trials、B=100），只用于检查代码能否跑通，数值与正式结果不同，不能引用。本次交付的正式结果目录只保留正式文件，不包含 `--quick` 冒烟测试输出。
 
 正式设置：n=800/1600，每格 200 次 paired trials，B=500，alpha=0.1。known 与 estimated 在同一次 trial 中共用抽样索引和 bootstrap seed；estimated 在当前样本及 bootstrap 样本中重新估计目标值。误报只按有限总体真值判定。
 
@@ -69,8 +71,9 @@ estimated 的平均标记数在四个条件下均增加。Brier n=800 的 Delta 
 - `results/compas_ground_truth.csv`：两个指标各自的 12 个群体真值。
 - `results/compas_split_assignments.csv`：训练/有限总体划分，只含 `id` 和 `split`。
 - `results/compas_holdout_predictions.csv`：有限总体预测与分组字段，不含姓名。
-- `results/compas_reproducibility.json`：数据、脚本、fairaudit 源码及输出哈希，模型参数和软件版本。
+- `results/compas_reproducibility.json`：数据、脚本、fairaudit 源码及输出哈希，模型参数、模型诊断（`model_diagnostics`）和软件版本。
 - `verify_compas_validation.py`：独立复算与一致性核验。
+- `model_diagnostics.py`：复算 AUC/Brier/ECE 并与 `compas_reproducibility.json` 核对。
 
 说明：`compas_real_results.csv` 的 `runtime_sec` 列记录实际运行耗时，重跑时每次不同；`compas_reproducibility.json` 中的 `output_sha256` 对应本次交付文件的字节内容。重跑后除 `runtime_sec` 与上述哈希外，所有数值列与 `compas_real_trials.csv` 应逐位一致（随机种子固定）。
 
@@ -85,3 +88,4 @@ estimated 的平均标记数在四个条件下均增加。Brier n=800 的 Delta 
 - fairaudit 复核：每个条件随机抽 2 个 trial（共 16 次已知/估计审计）重跑，`flags`、误报数、标记组 ID 与记录逐项一致。
 - 汇总与区间：8 行汇总的 `total_flags`、`mean_*`、`pooled_fdr` 与逐 trial 一致；`delta_*`、配对标准误及 95% CI 由逐 trial 独立复算一致。
 - 报告：表 5 与 `compas_real_results.csv` 四舍五入一致；正文关键数字（0.214995、0.333775、6172、6781、4278、2265、+0.00125、0.073、0.732 等）核对一致。
+- 模型诊断：由固定训练/有限总体划分复算 AUC 0.7029/0.7133、Brier 0.2174/0.2150、有限总体 10 等宽分箱 ECE 0.0169，报告四舍五入为 0.703/0.713、0.217/0.215、0.017。
